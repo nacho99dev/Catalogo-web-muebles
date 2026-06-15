@@ -5,9 +5,8 @@ html {
 }
 
 body {
-  background-color: #fafaf9;
-  color: #1c1917;
-  min-height: 100vh;
+  background-color: #f5f0e8;
+  color: #1a2f5e;
 }
 
 *, *::before, *::after {

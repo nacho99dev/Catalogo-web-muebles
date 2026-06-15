@@ -5,7 +5,7 @@ import "./globals.css";
 const geist = Geist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Tu Mueblería | Sillones y Sofás",
+  title: "WB Tapizados | Sillones y Sofás",
   description: "Catálogo de sillones, sofás, respaldos y pie de cama. Calidad y diseño para tu hogar.",
 };
 
