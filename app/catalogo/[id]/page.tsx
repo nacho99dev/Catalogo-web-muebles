@@ -8,7 +8,19 @@ const imagenesEjemplo: Record<string, string> = {
   respaldos: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80",
   "pie-de-cama": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&q=80",
 }
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const { data: producto } = await supabase
+    .from("productos")
+    .select("nombre, descripcion")
+    .eq("id", id)
+    .single()
 
+  return {
+    title: `${producto?.nombre ?? "Producto"} | WB Tapizados`,
+    description: producto?.descripcion ?? "Consultá este producto en WB Tapizados.",
+  }
+}
 export default async function DetalleProducto({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
 

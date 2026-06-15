@@ -7,7 +7,10 @@ const imagenesEjemplo: Record<string, string> = {
   respaldos: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80",
   "pie-de-cama": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&q=80",
 }
-
+export const metadata = {
+  title: "Catálogo | WB Tapizados",
+  description: "Explorá nuestro catálogo de sillones, sofás, respaldos y pie de cama. Filtrá por categoría y consultá por WhatsApp.",
+}
 export default async function Catalogo({ searchParams }: { searchParams: Promise<{ categoria?: string }> }) {
   const params = await searchParams
   const { data: categorias } = await supabase.from("categorias").select("*").order("orden")
@@ -19,6 +22,7 @@ export default async function Catalogo({ searchParams }: { searchParams: Promise
   }
 
   const { data: productos } = await query.order("creado_en", { ascending: false })
+  
 
   return (
     <div className="min-h-screen w-full">
@@ -45,6 +49,7 @@ export default async function Catalogo({ searchParams }: { searchParams: Promise
             const fotos = producto.fotos_productos ?? []
             const fotoPrincipal = fotos.find((f: any) => f.es_principal)?.url ?? fotos[0]?.url ?? null
             const imagen = fotoPrincipal ?? imagenesEjemplo[slug]
+            
             return (
               <a key={producto.id} href={`/catalogo/${producto.id}`} className="bg-white border border-[#e8d5c0] rounded-2xl overflow-hidden hover:border-[#e84c1e] hover:shadow-md transition-all block">
                 <div className="h-56 overflow-hidden">
